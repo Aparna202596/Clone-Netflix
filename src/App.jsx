@@ -1,11 +1,18 @@
-function App() {
-  const appName = 'NETFLIX'
+import Navbar from './components/Navbar/Navbar'
+import Hero from './components/Hero/Hero'
+import { featured } from './data/featured'
 
+function App() {
   return (
-    <main className="welcome">
-      <h1>{appName}</h1>
-      <p>Project setup is working.</p>
-    </main>
+    <>
+      <Navbar />
+      <main id="home">
+        <Hero movie={featured} />
+        <section className="placeholder">
+          <h2>Movie rows come next</h2>
+        </section>
+      </main>
+    </>
   )
 }
 

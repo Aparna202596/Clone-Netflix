@@ -1,0 +1,51 @@
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 85vh;
+    padding: calc(var(--navbar-height) + 2rem) 4% 6rem;
+    background:
+        radial-gradient(circle at 75% 30%, #f5d88a 0, #6d4fd8 8%, transparent 35%),
+        linear-gradient(160deg, #2a2150, #14324a 60%, #0f1014);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Dark overlay keeps the text readable */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent 60%),
+        linear-gradient(to top, var(--color-bg), transparent 40%);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 34rem;
+}
+
+.hero__title {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+}
+
+.hero__description {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.hero__info {
+    margin-top: 1rem;
+    color: var(--color-muted);
+}
