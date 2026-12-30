@@ -1,0 +1,24 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f1014;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.welcome {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.welcome h1 {
+  color: #ed0808;
+  font-size: 3rem;
+}
