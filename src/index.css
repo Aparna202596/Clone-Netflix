@@ -18,7 +18,9 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.placeholder {
-  min-height: 60vh;
-  padding: 2rem 4%;
+.rows {
+  position: relative;
+  z-index: 2;
+  margin-top: -3rem;
+  padding-bottom: 2rem;
 }
