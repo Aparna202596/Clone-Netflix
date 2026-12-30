@@ -38,9 +38,9 @@ This project aims to recreate the Netflix user interface and gradually implement
 - [x] Install project dependencies.
 - [x] Configure the initial project structure.
 - [x] Develop the initial UI.
-- [ ] Create reusable React components.
-- [ ] Implement responsive styling.
-- [ ] Display sample movie and series data.
+- [x] Create reusable React components.
+- [x] Implement responsive styling.
+- [x] Display sample movie and series data.
 
 ### Phase 2 – Routing, Authentication and Content Management
 
