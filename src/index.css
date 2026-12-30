@@ -24,3 +24,16 @@ body {
   margin-top: -3rem;
   padding-bottom: 2rem;
 }
+
+/* Tablets and phones: a shorter hero shows the first row sooner */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 70vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

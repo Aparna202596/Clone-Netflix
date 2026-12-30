@@ -30,51 +30,13 @@ This project aims to recreate the Netflix user interface and gradually implement
 - Protected routes.
 - Responsive design.
 
-## Development Roadmap
+## Tech stack
 
-### Phase 1 – Project Setup and UI Development
+- React and Vite
+- CSS
+- React Router, Firebase Authentication and TMDB API (planned)
 
-- [x] Set up React project using Vite.
-- [x] Install project dependencies.
-- [x] Configure the initial project structure.
-- [x] Develop the initial UI.
-- [x] Create reusable React components.
-- [x] Implement responsive styling.
-- [x] Display sample movie and series data.
-
-### Phase 2 – Routing, Authentication and Content Management
-
-- [ ] Configure React Router.
-- [ ] Create multiple application pages.
-- [ ] Integrate Firebase Authentication.
-- [ ] Implement signup, login and logout.
-- [ ] Implement protected routes.
-- [ ] Organize content by categories.
-
-### Phase 3 – Advanced Features and Final Integration
-
-- [ ] Create movie and series detail pages.
-- [ ] Implement trailer and preview functionality.
-- [ ] Integrate movie data API.
-- [ ] Handle loading states and errors.
-- [ ] Test application functionality.
-- [ ] Finalize responsive design.
-
-## Installation and Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Aparna202596/Clone-Netflix.git
-```
-
-### 2. Navigate to the project
-
-```bash
-cd Clone-Netflix
-```
-
-### 3. Install dependencies
+## Getting started
 
 ```bash
 npm install
