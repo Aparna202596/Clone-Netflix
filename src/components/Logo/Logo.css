@@ -1,6 +1,16 @@
 .logo {
-    color: var(--color-accent);
-    font-size: 1.6rem;
-    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
+}
+
+.logo__wordmark {
+    display: flex;
+    align-items: center;
+}
+
+.logo__wordmark svg {
+    display: block;
+    width: 150px;
+    height: auto;
 }

@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router'
-import Button from '../components/Button/Button'
+import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 import './AuthPage.css'
 
@@ -8,77 +7,152 @@ const ERRORS = {
   'auth/email-already-in-use': 'An account with this email already exists.',
   'auth/invalid-credential': 'Incorrect email or password.',
   'auth/invalid-email': 'Enter a valid email address.',
-  'auth/weak-password': 'Use a password with at least 6 characters.',
+  'auth/weak-password': 'Use a stronger password.',
   'auth/too-many-requests': 'Too many attempts. Try again later.',
-  'auth/operation-not-allowed': 'Email/password sign-in is not enabled in Firebase.',
 }
 
+const EMAIL_PATTERN = /^\S+@\S+\.\S+$/
+
 function AuthPage({ mode }) {
-  const { user, loading, signup, login } = useAuth()
+  const { user, loading, signup, login, resetPassword } = useAuth()
+  const location = useLocation()
+  const [step, setStep] = useState('email')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [showHelp, setShowHelp] = useState(false)
 
   const isSignup = mode === 'signup'
-  const title = isSignup ? 'Sign Up' : 'Sign In'
+  const isEmailStep = step === 'email'
 
   if (loading) return <div className="page page--message">Loading...</div>
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to={location.state?.from ?? '/'} replace />
+
+  const showError = (err) =>
+    setError(ERRORS[err.code] ?? `Something went wrong (${err.code ?? err.message}).`)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
-    setBusy(true)
+    setNotice('')
 
+    if (!EMAIL_PATTERN.test(email)) {
+      setError('Please enter a valid email address.')
+      return
+    }
+
+    if (isEmailStep) {
+      setStep('password')
+      return
+    }
+
+    if (password.length < 6) {
+      setError('Your password needs at least 6 characters.')
+      return
+    }
+
+    setBusy(true)
     try {
       await (isSignup ? signup : login)(email, password)
     } catch (err) {
-      setError(ERRORS[err.code] ?? 'Something went wrong. Please try again.')
+      showError(err)
       setBusy(false)
     }
   }
 
+  const handleReset = async () => {
+    setError('')
+    setNotice('')
+
+    if (!EMAIL_PATTERN.test(email)) {
+      setError('Enter your email above first.')
+      return
+    }
+
+    try {
+      await resetPassword(email)
+      setNotice('If that account exists, a reset link is on its way.')
+    } catch (err) {
+      showError(err)
+    }
+  }
+
+  const changeEmail = () => {
+    setStep('email')
+    setPassword('')
+    setError('')
+  }
+
   return (
     <div className="page auth">
-      <form className="auth__form" onSubmit={handleSubmit}>
-        <h1>{title}</h1>
+      <form className="auth__form" onSubmit={handleSubmit} noValidate>
+        <h1>{isSignup ? 'Create your account' : 'Welcome back'}</h1>
+        <p className="auth__subtitle">
+          {isSignup ? 'Already a member? ' : 'New here? '}
+          <Link to={isSignup ? '/login' : '/signup'} state={location.state}>
+            {isSignup ? 'Sign in' : 'Create an account'}
+          </Link>
+        </p>
 
-        {error && <p className="auth__error" role="alert">{error}</p>}
-
-        <label>
-          Email
+        {isEmailStep ? (
           <input
+            key="email"
+            className="auth__input"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            placeholder="Email address"
+            aria-label="Email address"
+            aria-invalid={Boolean(error)}
             autoComplete="email"
-            required
           />
-        </label>
+        ) : (
+          <>
+            <p className="auth__subtitle">
+              {email}{' '}
+              <button type="button" className="auth__text-button" onClick={changeEmail}>
+                Change
+              </button>
+            </p>
+            <input
+              key="password"
+              className="auth__input"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Password"
+              aria-label="Password"
+              aria-invalid={Boolean(error)}
+              autoComplete={isSignup ? 'new-password' : 'current-password'}
+              autoFocus
+            />
+          </>
+        )}
 
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            autoComplete={isSignup ? 'new-password' : 'current-password'}
-            minLength={6}
-            required
-          />
-        </label>
+        {error && <p className="auth__error" role="alert">ⓧ {error}</p>}
+        {notice && <p className="auth__subtitle" role="status">{notice}</p>}
 
-        <Button type="submit" disabled={busy}>
-          {busy ? 'Please wait...' : title}
-        </Button>
+        <button type="submit" className="auth__submit" disabled={busy}>
+          {isEmailStep && 'Continue'}
+          {!isEmailStep && (busy ? 'Please wait...' : isSignup ? 'Sign Up' : 'Sign In')}
+        </button>
 
-        <p>
-          {isSignup ? 'Already have an account? ' : 'New to StreamBox? '}
-          <Link to={isSignup ? '/login' : '/signup'}>
-            {isSignup ? 'Sign in' : 'Sign up'}
-          </Link>
-        </p>
+        <button
+          type="button"
+          className="auth__text-button"
+          aria-expanded={showHelp}
+          onClick={() => setShowHelp((shown) => !shown)}
+        >
+          Need help? {showHelp ? '▴' : '▾'}
+        </button>
+
+        {showHelp && (
+          <button type="button" className="auth__text-button auth__link" onClick={handleReset}>
+            Forgot password?
+          </button>
+        )}
       </form>
     </div>
   )

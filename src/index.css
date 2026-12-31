@@ -25,6 +25,26 @@ body {
   padding-bottom: 2rem;
 }
 
+.page {
+  min-height: 80vh;
+  padding: calc(var(--navbar-height) + 2rem) 0 2rem;
+}
+
+.page__title {
+  padding: 0 4% 1.5rem;
+}
+
+.page--message {
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.page--message a {
+  color: var(--color-text);
+}
+
 /* Tablets and phones: a shorter hero shows the first row sooner */
 @media (max-width: 1024px) {
   .hero {

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth'
@@ -11,6 +12,7 @@ import { AuthContext } from './AuthContext'
 const signup = (email, password) => createUserWithEmailAndPassword(auth, email, password)
 const login = (email, password) => signInWithEmailAndPassword(auth, email, password)
 const logout = () => signOut(auth)
+const resetPassword = (email) => sendPasswordResetEmail(auth, email)
 
 function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -24,7 +26,7 @@ function AuthProvider({ children }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, loading, signup, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, signup, login, logout, resetPassword }}>
       {children}
     </AuthContext.Provider>
   )

@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router'
+import { useAuth } from '../../hooks/useAuth'
 import Logo from '../Logo/Logo'
 import './Navbar.css'
 
-const NAV_LINKS = ['Home', 'TV Shows', 'Movies', 'New & Popular', 'My List']
+const NAV_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'TV Shows', to: '/tv-shows' },
+  { label: 'Movies', to: '/movies' },
+  { label: 'New & Popular', to: '/new' },
+  { label: 'My List', to: '/my-list' },
+]
 
 function Navbar() {
+  const { user, loading, logout } = useAuth()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -37,20 +46,29 @@ function Navbar() {
         id="main-menu"
         className={isMenuOpen ? 'navbar__menu navbar__menu--open' : 'navbar__menu'}
       >
-        {NAV_LINKS.map((label) => (
-          <a
-            key={label}
-            href="#home"
+        {NAV_LINKS.map(({ label, to }) => (
+          <NavLink
+            key={to}
+            to={to}
             className="navbar__link"
             onClick={() => setIsMenuOpen(false)}
           >
             {label}
-          </a>
+          </NavLink>
         ))}
       </nav>
 
-      <div className="navbar__profile" aria-label="Profile">
-        U
+      <div className="navbar__account">
+        {!loading && user && (
+          <button type="button" className="navbar__auth" onClick={logout}>
+            Sign Out
+          </button>
+        )}
+        {!loading && !user && (
+          <Link to="/login" className="navbar__auth">
+            Sign In
+          </Link>
+        )}
       </div>
     </header>
   )

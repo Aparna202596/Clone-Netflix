@@ -29,7 +29,7 @@ function Hero({ movie }) {
 
         {showInfo && (
           <p className="hero__info">
-            {year} | {rating} | {duration} | {genres.join(', ')}
+                        {[year, rating, duration, genres.join(', ')].filter(Boolean).join(' | ')}
           </p>
         )}
       </div>
