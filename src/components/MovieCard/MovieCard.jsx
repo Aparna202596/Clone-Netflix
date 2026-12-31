@@ -1,14 +1,11 @@
+import { Link } from 'react-router'
 import './MovieCard.css'
 
 function MovieCard({ movie }) {
-  const { title, type, year, hue, posterUrl } = movie
+  const { title, type, year, hue, posterUrl, link } = movie
 
   return (
-    <article
-      className="card"
-      style={{ '--hue': hue }}
-      tabIndex={0}
-    >
+    <Link to={link} className="card" style={{ '--hue': hue }}>
       {posterUrl && <img className="card__image" src={posterUrl} alt="" loading="lazy" />}
       <div className="card__info">
         <h3 className="card__title">{title}</h3>
@@ -16,7 +13,7 @@ function MovieCard({ movie }) {
           {type} | {year}
         </p>
       </div>
-    </article>
+    </Link>
   )
 }
 

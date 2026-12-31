@@ -1,0 +1,35 @@
+.details {
+    max-width: 1000px;
+    min-height: 80vh;
+    margin: 0 auto;
+    padding: calc(var(--navbar-height) + 1rem) 4% 2rem;
+    line-height: 1.6;
+}
+
+.details__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.details__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+}
+
+.details__back {
+    align-self: flex-start;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.details__facts {
+    color: var(--color-muted);
+}

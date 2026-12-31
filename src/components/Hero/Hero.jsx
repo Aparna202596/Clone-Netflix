@@ -1,10 +1,9 @@
-import { useState } from 'react'
-import Button from '../Button/Button'
+import { Link } from 'react-router'
+import '../Button/Button.css'
 import './Hero.css'
 
 function Hero({ movie }) {
-  const [showInfo, setShowInfo] = useState(false)
-  const { title, year, rating, duration, genres, description, backdropUrl } = movie
+  const { title, description, backdropUrl, link } = movie
 
   const backgroundStyle = backdropUrl
     ? { backgroundImage: `url(${backdropUrl})` }
@@ -17,21 +16,10 @@ function Hero({ movie }) {
         <p className="hero__description">{description}</p>
 
         <div className="hero__actions">
-          <Button>▶ Play</Button>
-          <Button
-            variant="secondary"
-            aria-expanded={showInfo}
-            onClick={() => setShowInfo((shown) => !shown)}
-          >
-            {showInfo ? 'Less info' : 'More info'}
-          </Button>
+          <Link to={link} className="button button--primary">
+            More info
+          </Link>
         </div>
-
-        {showInfo && (
-          <p className="hero__info">
-                        {[year, rating, duration, genres.join(', ')].filter(Boolean).join(' | ')}
-          </p>
-        )}
       </div>
     </section>
   )

@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Browse from './pages/Browse'
 import Message from './pages/Message'
 import AuthPage from './pages/AuthPage'
+import Details from './pages/Details'
 import { movieRows, newRows, tvRows } from './api/requests'
 
 const router = createBrowserRouter([
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
             path: 'my-list',
             element: <Message heading="My List" text="Your saved titles will appear here." />,
           },
+          { path: 'title/:mediaType/:tmdbId', element: <Details /> },          
         ],
       },
       {

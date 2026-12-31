@@ -39,17 +39,17 @@ The application includes a Netflix-inspired user interface, movie and TV series 
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend development |
-| Vite | Development server and build tool |
-| JavaScript (ES6+) | Application logic |
-| HTML5 | Application structure |
-| CSS3 | Styling and responsive design |
-| React Hooks | State and lifecycle management |
-| React Router | Client-side routing |
-| Firebase Authentication | User authentication |
-| Git & GitHub | Version control |
+| Technology              | Purpose                           |
+| ----------------------- | --------------------------------- |
+| React.js                | Frontend development              |
+| Vite                    | Development server and build tool |
+| JavaScript (ES6+)       | Application logic                 |
+| HTML5                   | Application structure             |
+| CSS3                    | Styling and responsive design     |
+| React Hooks             | State and lifecycle management    |
+| React Router            | Client-side routing               |
+| Firebase Authentication | User authentication               |
+| Git & GitHub            | Version control                   |
 
 ## Development Roadmap
 
@@ -80,8 +80,8 @@ The application includes a Netflix-inspired user interface, movie and TV series 
 
 ### Phase 3 – Advanced Features and Final Integration
 
-- [ ] Create movie and series detail pages.
-- [ ] Implement trailer and preview functionality.
+- [x] Create movie and series detail pages.
+- [x] Implement trailer and preview functionality.
 - [ ] Improve movie and series browsing.
 - [ ] Handle loading states and errors.
 - [ ] Perform application testing and debugging.
@@ -153,11 +153,11 @@ VITE_FIREBASE_APP_ID=your_firebase_app_id
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run lint` | Run ESLint to check code quality |
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the development server         |
+| `npm run build`   | Create a production build            |
+| `npm run lint`    | Run ESLint to check code quality     |
 | `npm run preview` | Preview the production build locally |
 
 ## Project Folder Structure
@@ -190,11 +190,15 @@ Clone-Netflix/
 
 ## Project Progress
 
-| Phase | Description | Status |
-|---|---|---|
-| Phase 1 | Project Setup and UI Development | Completed |
+| Phase   | Description                                    | Status      |
+| ------- | ---------------------------------------------- | ----------- |
+| Phase 1 | Project Setup and UI Development               | Completed   |
 | Phase 2 | Routing, Authentication and Content Management | In Progress |
-| Phase 3 | Advanced Features and Final Integration | Pending |
+| Phase 3 | Advanced Features and Final Integration        | Pending     |
+
+## Credits
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Author
 
