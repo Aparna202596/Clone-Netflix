@@ -1,20 +1,25 @@
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import MainLayout from './layouts/MainLayout'
+import { ErrorMessage } from './components/Status/Status'
+import { movieRows, newRows, tvRows } from './api/requests'
+
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute'
-import Home from './pages/Home'
+import MainLayout from './layouts/MainLayout'
+import Start from './pages/Start'
 import Browse from './pages/Browse'
 import Message from './pages/Message'
 import AuthPage from './pages/AuthPage'
 import Details from './pages/Details'
-import { movieRows, newRows, tvRows } from './api/requests'
+import Search from './pages/Search'
+import MyList from './pages/MyList'
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <MainLayout />,
+        errorElement: <ErrorMessage message="This page could not be displayed." />,
     children: [
-      { index: true, element: <Home /> },
+      { index: true, element: <Start /> },
       { path: 'login', element: <AuthPage key="login" mode="login" /> },
       { path: 'signup', element: <AuthPage key="signup" mode="signup" /> },
       {
@@ -32,10 +37,8 @@ const router = createBrowserRouter([
             path: 'new',
             element: <Browse key="new" heading="New & Popular" requests={newRows} />,
           },
-          {
-            path: 'my-list',
-            element: <Message heading="My List" text="Your saved titles will appear here." />,
-          },
+          { path: 'my-list', element: <MyList /> },
+          { path: 'search', element: <Search /> },
           { path: 'title/:mediaType/:tmdbId', element: <Details /> },          
         ],
       },

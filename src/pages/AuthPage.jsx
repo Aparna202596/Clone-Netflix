@@ -16,8 +16,8 @@ const EMAIL_PATTERN = /^\S+@\S+\.\S+$/
 function AuthPage({ mode }) {
   const { user, loading, signup, login, resetPassword } = useAuth()
   const location = useLocation()
-  const [step, setStep] = useState('email')
-  const [email, setEmail] = useState('')
+  const [step, setStep] = useState(location.state?.email ? 'password' : 'email')
+  const [email, setEmail] = useState(location.state?.email ?? '')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')

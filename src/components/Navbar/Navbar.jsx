@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: 'Movies', to: '/movies' },
   { label: 'New & Popular', to: '/new' },
   { label: 'My List', to: '/my-list' },
+  { label: 'Search', to: '/search' },
 ]
 
 function Navbar() {
@@ -32,6 +33,7 @@ function Navbar() {
     <header className={isSolid ? 'navbar navbar--solid' : 'navbar'}>
       <Logo />
 
+      {user && (<>
       <button
         type="button"
         className="navbar__toggle"
@@ -40,7 +42,8 @@ function Navbar() {
         onClick={() => setIsMenuOpen((open) => !open)}
       >
         {isMenuOpen ? 'Close' : 'Menu'}
-      </button>
+        </button>
+      </>)}
 
       <nav
         id="main-menu"

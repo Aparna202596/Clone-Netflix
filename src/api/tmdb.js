@@ -15,6 +15,7 @@ function toItem(result, fallbackType) {
     type: type === 'tv' ? 'Series' : 'Movie',
     year: date.slice(0, 4),
     hue: result.id % 360,
+    portraitUrl: image(result.poster_path, 'w342'),
     posterUrl: image(result.backdrop_path, 'w500'),
     backdropUrl: image(result.backdrop_path, 'w1280'),
     description: result.overview,
@@ -26,9 +27,17 @@ function toItem(result, fallbackType) {
 
 async function request(path, params) {
   const query = new URLSearchParams({ api_key: API_KEY, ...params })
-  const response = await fetch(`${API_URL}${path}?${query}`)
+  let response
+
+  try {
+    response = await fetch(`${API_URL}${path}?${query}`)
+  } catch {
+    throw new Error('Could not reach TMDB. Check your internet connection.')
+  }
 
   if (!response.ok) {
+    if (response.status === 401) throw new Error('TMDB rejected the API key.')
+    if (response.status === 404) throw new Error('That title could not be found.')
     throw new Error(`TMDB request failed (${response.status})`)
   }
 
@@ -64,4 +73,12 @@ export async function fetchDetails(type, id) {
     duration,
     genres: data.genres.map((genre) => genre.name),
   }
+}
+
+export async function searchTitles(query) {
+  const data = await request('/search/multi', { query })
+
+  return data.results
+    .filter((result) => result.media_type !== 'person')
+    .map((result) => toItem(result))
 }

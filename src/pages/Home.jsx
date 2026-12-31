@@ -1,3 +1,4 @@
+import { ErrorMessage, Loading } from '../components/Status/Status'
 import Hero from '../components/Hero/Hero'
 import MovieRow from '../components/MovieRow/MovieRow'
 import { useRows } from '../hooks/useRows'
@@ -6,8 +7,8 @@ import { homeRows } from '../api/requests'
 function Home() {
   const { rows, loading, error } = useRows(homeRows)
 
-  if (loading) return <div className="page page--message">Loading...</div>
-  if (error) return <div className="page page--message" role="alert">{error}</div>
+  if (loading) return <Loading />
+  if (error) return <ErrorMessage message={error} />
 
   const featured = rows[0].items.find((item) => item.backdropUrl)
 

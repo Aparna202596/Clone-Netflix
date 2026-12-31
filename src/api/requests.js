@@ -30,3 +30,5 @@ export const newRows = [
   { name: 'Now in Cinemas', path: '/movie/now_playing', type: 'movie' },
   { name: 'On the Air', path: '/tv/on_the_air', type: 'tv' },
 ]
+
+export const landingRows = [trending('all')]
