@@ -72,9 +72,9 @@ The application includes a Netflix-inspired user interface, movie and TV series 
 - [x] Integrate Firebase Authentication.
 - [x] Implement user signup and login.
 - [x] Implement logout functionality.
-- [ ] Implement protected routes.
-- [ ] Integrate TMDB API for movie and series data.
-- [ ] Complete dynamic category-wise content management.
+- [x] Implement protected routes.
+- [x] Integrate TMDB API for movie and series data.
+- [x] Complete dynamic category-wise content management.
 
 **Status:** In Progress.
 
