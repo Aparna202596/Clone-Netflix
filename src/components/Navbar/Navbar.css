@@ -109,3 +109,16 @@
         font-weight: 700;
     }
 }
+@media (max-width: 480px) {
+    .navbar--landing {
+        height: 72px;
+    }
+
+    .navbar__language {
+        display: none;
+    }
+
+    .navbar__account {
+        gap: 0.5rem;
+    }
+}

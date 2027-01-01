@@ -84,10 +84,10 @@ The application includes a Netflix-inspired user interface, movie and TV series 
 - [x] Implement trailer and preview functionality.
 - [x] Improve movie and series browsing with search, My List and sliders.
 - [x] Handle loading states and errors.
-- [ ] Perform application testing and debugging.
-- [ ] Finalize responsive design and UI improvements.
+- [x] Perform application testing and debugging.
+- [x] Finalize responsive design and UI improvements.
 
-**Status:** In Progress.
+**Status:** Completed.
 
 ## Installation and Setup
 
