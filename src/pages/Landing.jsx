@@ -1,13 +1,14 @@
 import EmailSignup from '../components/EmailSignup/EmailSignup'
+import RankedRow from '../components/RankedRow/RankedRow'
 import { useRows } from '../hooks/useRows'
 import { landingRows } from '../api/requests'
 import './Landing.css'
 
 const FEATURES = [
-  ['Enjoy on your TV', 'Watch on Smart TVs, Playstation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.'],
-  ['Download your shows to watch offline', 'Save your favorites easily and always have something to watch.'],
-  ['Watch everywhere', 'Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.'],
-  ['Create profiles for kids', 'Send kids on adventures with their favorite characters in a space made just for them — free with your membership.'],
+  ['Browse on any screen', 'Use Netflix on your phone, tablet or laptop.', '📺'],
+  ['Preview with trailers', 'Watch a trailer before you decide what to see.', '🎬'],
+  ['Save it for later', 'Keep the titles you like in your own My List.', '🔖'],
+  ['Find titles fast', 'Search movies and TV shows by name.', '🔍'],
 ]
 
 const FAQS = [
@@ -52,13 +53,14 @@ const FAQS = [
 function Landing() {
   const { rows, error } = useRows(landingRows)
   const items = (rows[0]?.items ?? []).filter((item) => item.portraitUrl)
+  const wall = [...items, ...items, ...items]
 
   return (
     <div className="landing">
       <section className="landing__hero">
         <div className="landing__wall" aria-hidden="true">
-          {items.map((item) => (
-            <img key={item.id} src={item.portraitUrl} alt="" />
+          {wall.map((item, index) => (
+            <img key={`${item.id}-${index}`} src={item.portraitUrl} alt="" />
           ))}
         </div>
         <div className="landing__intro">
@@ -71,30 +73,41 @@ function Landing() {
       <section className="landing__section">
         <h2>Trending Now</h2>
         {error && <p role="alert">{error}</p>}
-        <ol className="ranked">
-          {items.slice(0, 10).map((item, index) => (
-            <li key={item.id}>
-              <img src={item.portraitUrl} alt={item.title} loading="lazy" />
-              <span aria-hidden="true">{index + 1}</span>
-            </li>
-          ))}
-        </ol>
+        {/* 
+        <button type="button" className="ranked__next" aria-label="Show more" onClick={slide}>
+           ‹
+          </button>
+        <div className="ranked-wrap">
+          <ol className="ranked" ref={rankedRef}>
+            {items.slice(0, 10).map((item, index) => (
+              <li key={item.id}>
+                <img src={item.portraitUrl} alt={item.title} loading="lazy" />
+                <span aria-hidden="true">{index + 1}</span>
+              </li>
+            ))}
+          </ol>
+          <button type="button" className="ranked__next" aria-label="Show more" onClick={slideNext}>
+            ›
+          </button>
+        </div> */}
+        <RankedRow items={items.slice(0, 10)} />
       </section>
 
       <section className="landing__section">
         <h2>More Reasons to Join</h2>
         <div className="features">
-          {FEATURES.map(([title, text]) => (
+          {FEATURES.map(([title, text, icon]) => (
             <article key={title}>
               <h3>{title}</h3>
               <p>{text}</p>
+              <span aria-hidden="true">{icon}</span>
             </article>
           ))}
         </div>
       </section>
 
       <section className="landing__section">
-        <h2>Frequently Asked Questions</h2>
+        <h2 id="faq">Frequently Asked Questions</h2>
         {FAQS.map(([question, answer]) => (
           <details key={question} className="faq" name="faq">
             <summary>{question}</summary>

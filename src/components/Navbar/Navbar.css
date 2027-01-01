@@ -59,6 +59,27 @@
     cursor: pointer;
 }
 
+.navbar__account {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar--landing {
+    position: absolute;
+    height: 100px;
+    padding: 0 max(4%, calc((100% - 1480px) / 2));
+    background: transparent;
+}
+
+.navbar__language {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #66666f;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--color-text);
+}
+
 @media (max-width: 768px) {
     .navbar {
         gap: 1rem;

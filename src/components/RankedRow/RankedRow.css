@@ -1,0 +1,33 @@
+.ranked-wrap {
+    position: relative;
+    padding: 0 30px;
+    /* room for the arrows */
+}
+
+.ranked__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 26px;
+    height: 120px;
+    border: 0;
+    border-radius: 8px;
+    background: #33333a;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.ranked__arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.ranked__arrow--left {
+    left: 0;
+}
+
+.ranked__arrow--right {
+    right: 0;
+}

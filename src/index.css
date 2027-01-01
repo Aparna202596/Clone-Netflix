@@ -2,7 +2,8 @@
   --color-bg: #0f1014;
   --color-text: #ffffff;
   --color-muted: #c9c9d1;
-  --color-accent: #ff5c5c;
+  --color-accent: #e50914;
+  --color-accent-hover: #c11119;
   --navbar-height: 68px;
 }
 
@@ -43,6 +44,14 @@ body {
 
 .page--message a {
   color: var(--color-text);
+}
+
+/* Hover colour for the Sign In, signup and retry buttons */
+.navbar__auth:hover,
+.auth__submit:hover,
+.signup button:hover,
+.retry:hover {
+  background: var(--color-accent-hover);
 }
 
 /* Tablets and phones: a shorter hero shows the first row sooner */

@@ -7,16 +7,12 @@
     cursor: pointer;
 }
 
-.button--primary {
-    background: #ffffff;
-    color: #000000;
-}
-
+.button--primary,
 .button--secondary {
-    background: rgba(120, 120, 135, 0.6);
+    background: var(--color-accent);
     color: #ffffff;
 }
 
 .button:hover {
-    filter: brightness(0.85);
+    background: var(--color-accent-hover);
 }

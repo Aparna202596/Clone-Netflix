@@ -1,0 +1,40 @@
+.landing-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin: 0 auto;
+    color: var(--color-muted);
+    width: min(80%, 1170px);
+    padding: 4rem 0 5rem;
+}
+
+.landing-footer a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.landing-footer ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+    list-style: none;
+}
+
+.landing-footer select {
+    align-self: flex-start;
+    padding: 0.5rem 1.5rem 0.5rem 0.75rem;
+    border: 1px solid #66666f;
+    border-radius: 4px;
+    background: #111114;
+    color: var(--color-text);
+}
+
+.landing-footer__note {
+    font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+    .landing-footer ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

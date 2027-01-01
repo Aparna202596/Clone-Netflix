@@ -1,10 +1,10 @@
-# Clone-Netflix | StreamBox
+# Clone-Netflix
 
 A Netflix-inspired streaming application built using **React.js and Vite** for learning and practical development purposes.
 
 **Reference:** [Netflix UAE](https://www.netflix.com/ae-en/)
 
-> This is an educational project and is not affiliated with Netflix. StreamBox is a fictional streaming platform, and all displayed movie and series information is sample content unless otherwise specified.
+> This is an educational project and is not affiliated with Netflix. Netflix is a fictional streaming platform, and all displayed movie and series information is sample content unless otherwise specified.
 
 ## Project Overview
 
@@ -76,18 +76,18 @@ The application includes a Netflix-inspired user interface, movie and TV series 
 - [x] Integrate TMDB API for movie and series data.
 - [x] Complete dynamic category-wise content management.
 
-**Status:** In Progress.
+**Status:** Completed.
 
 ### Phase 3 – Advanced Features and Final Integration
 
 - [x] Create movie and series detail pages.
 - [x] Implement trailer and preview functionality.
-- [ ] Improve movie and series browsing.
-- [ ] Handle loading states and errors.
+- [x] Improve movie and series browsing with search, My List and sliders.
+- [x] Handle loading states and errors.
 - [ ] Perform application testing and debugging.
 - [ ] Finalize responsive design and UI improvements.
 
-**Status:** Not Started.
+**Status:** In Progress.
 
 ## Installation and Setup
 
