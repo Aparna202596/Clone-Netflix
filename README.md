@@ -193,8 +193,8 @@ Clone-Netflix/
 | Phase   | Description                                    | Status      |
 | ------- | ---------------------------------------------- | ----------- |
 | Phase 1 | Project Setup and UI Development               | Completed   |
-| Phase 2 | Routing, Authentication and Content Management | In Progress |
-| Phase 3 | Advanced Features and Final Integration        | Pending     |
+| Phase 2 | Routing, Authentication and Content Management | Completed   |
+| Phase 3 | Advanced Features and Final Integration        | Completed   |
 
 ## Credits
 
