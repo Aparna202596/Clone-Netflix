@@ -4,13 +4,9 @@
     text-decoration: none;
 }
 
-.logo__wordmark {
-    display: flex;
-    align-items: center;
-}
-
-.logo__wordmark svg {
+.logo svg {
     display: block;
-    width: 150px;
-    height: auto;
+    width: 89px;
+    height: 24px;
+    flex-shrink: 0;
 }
